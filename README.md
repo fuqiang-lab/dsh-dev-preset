@@ -1,4 +1,4 @@
-# dev-preset
+# dsh-dev-preset
 
 DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（preset id `dev`）。
 
@@ -82,7 +82,7 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
     }
   },
   "dependencies": {
-    "@local/dsh-dev-preset": "github:fuqiang-lab/dev-preset"
+    "@local/dsh-dev-preset": "github:fuqiang-lab/dsh-dev-preset"
   }
 }
 ```
