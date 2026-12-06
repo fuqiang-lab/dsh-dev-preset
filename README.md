@@ -12,7 +12,7 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
 | 显示名 | 编程开发模式 |
 | 说明 | 精简组合 + 编辑器：探索走持久 shell，改文件走 str_replace_editor |
 | roster order | 3 |
-| 包名 | `@local/dsh-dev-preset` |
+| 包名 | `dsh-dev-preset`（npm） |
 | 外部依赖 | 无，只组合 dsh 自带插件 |
 
 ## 插件组合
@@ -67,32 +67,57 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
 | `dsh-prose-standard` | 按 deepseek-harness 的文档与注释规范写作、审查、删减散文 |
 | `npm-publish` | 把 JS/TS 包可靠发布到 npm：白名单 `files`、token/2FA、发布后按 registry 核对版本 |
 
-技能目录按 `<name>/SKILL.md` 组织，`references/` 里的资料由 `skill` 工具按需加载。技能根目录由预设里的 `!!js` 表达式从 profile 的 `node_modules` 里解析出本包位置（与内置 `standard` 预设同一写法），所以换机器、换安装方式都不需要改路径。
+技能目录按 `<name>/SKILL.md` 组织，`references/` 里的资料由 `skill` 工具按需加载。技能根目录由预设里的 `!!js` 表达式从 profile 的 `node_modules` 里按包名 `dsh-dev-preset` 解析出本包位置（与内置 `standard` 预设同一写法），所以换机器、换安装方式都不需要改路径——但 profile 里的依赖键必须与包名一致。
 
 ## 安装
 
-### 方式一：作为 profile 的 git 依赖（本仓库当前的用法）
+### 方式一：从 npm 安装（推荐）
 
-在 profile 的 `package.json` 里把本仓库加为依赖，并在 `dsh.profile.bundles` 中启用：
+```powershell
+npm install dsh-dev-preset --prefix <profile 目录>
+```
+
+或在 profile 的 `package.json` 里把本包加为依赖，并在 `dsh.profile.bundles` 中启用：
 
 ```json
 {
   "dsh": {
     "profile": {
-      "bundles": ["@local/dsh-dev-preset"]
+      "bundles": ["dsh-dev-preset"]
     }
   },
   "dependencies": {
-    "@local/dsh-dev-preset": "github:fuqiang-lab/dsh-dev-preset"
+    "dsh-dev-preset": "^1.1.0"
   }
 }
 ```
 
-然后在 profile 目录重新安装依赖，重启 DSH 后生效。
+也可以在 DSH 的 **插件（Plugins）** 里选 **添加插件（Add plugin）**，直接输入包名 `dsh-dev-preset`。
 
-### 方式二：直接装本地目录
+### 方式二：作为 profile 的 git 依赖
+
+依赖键必须与包名 `dsh-dev-preset` 一致，否则预设里的技能路径解析会失败：
+
+```json
+{
+  "dsh": {
+    "profile": {
+      "bundles": ["dsh-dev-preset"]
+    }
+  },
+  "dependencies": {
+    "dsh-dev-preset": "github:fuqiang-lab/dsh-dev-preset"
+  }
+}
+```
+
+1.1.0 起包名从 `@local/dsh-dev-preset` 改为 `dsh-dev-preset`（npm 发布名），旧 profile 里的依赖键需要一并改名。
+
+### 方式三：直接装本地目录
 
 把本目录复制到任意位置，在 DSH 的 **插件（Plugins）** 里选 **添加插件（Add plugin）**，选择该目录。包装过程由插件管理器完成，不需要手工改 profile。
+
+用前两种方式安装后，在 profile 目录重新安装依赖并重启 DSH，新会话即可选择本预设。
 
 ## 生效范围
 

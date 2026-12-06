@@ -1,9 +1,36 @@
 {
-  "name": "@local/dsh-dev-preset",
+  "name": "dsh-dev-preset",
   "version": "1.1.0",
   "description": "DSH 预设「编程开发模式」：minimal 精简组合 + str_replace_editor 编辑工具 + 随包技能",
-  "private": true,
+  "license": "MIT",
+  "author": "fqiang",
   "type": "module",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "preset",
+    "agent-preset",
+    "coding"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fuqiang-lab/dsh-dev-preset.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fuqiang-lab/dsh-dev-preset/issues"
+  },
+  "homepage": "https://github.com/fuqiang-lab/dsh-dev-preset#readme",
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
