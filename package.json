@@ -1,6 +1,6 @@
 {
   "name": "dsh-dev-preset",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "DSH 预设「编程开发模式」：minimal 精简组合 + str_replace_editor 编辑工具 + 随包技能",
   "license": "MIT",
   "author": "fqiang",
