@@ -65,6 +65,7 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
 | `dsh-find-simplifications` | 找有证据支撑的简化点（死代码、重复、过度维护的基础设施），给出提案或小范围清理 |
 | `dsh-pre-push-checks` | 推送前选择覆盖本次改动的最小测试与检查集，而不是反射式跑全量 |
 | `dsh-prose-standard` | 按 deepseek-harness 的文档与注释规范写作、审查、删减散文 |
+| `npm-publish` | 把 JS/TS 包可靠发布到 npm：白名单 `files`、token/2FA、发布后按 registry 核对版本 |
 
 技能目录按 `<name>/SKILL.md` 组织，`references/` 里的资料由 `skill` 工具按需加载。技能根目录由预设里的 `!!js` 表达式从 profile 的 `node_modules` 里解析出本包位置（与内置 `standard` 预设同一写法），所以换机器、换安装方式都不需要改路径。
 
