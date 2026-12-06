@@ -66,8 +66,12 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
 | `dsh-pre-push-checks` | 推送前选择覆盖本次改动的最小测试与检查集，而不是反射式跑全量 |
 | `dsh-prose-standard` | 按 deepseek-harness 的文档与注释规范写作、审查、删减散文 |
 | `npm-publish` | 把 JS/TS 包可靠发布到 npm：白名单 `files`、token/2FA、发布后按 registry 核对版本 |
+| `open-code-review` | 用 OCR 原生流水线审查改动、PR、提交与分支对比：逐行结论，默认解释已提交改动的影响 |
+| `open-code-review-delegate` | 同样的 OCR 取文件与规则能力，但交给宿主 agent 的模型审查，不需要单独的 OCR provider |
 
 技能目录按 `<name>/SKILL.md` 组织，`references/` 里的资料由 `skill` 工具按需加载。技能根目录由预设里的 `!!js` 表达式从 profile 的 `node_modules` 里按包名 `dsh-dev-preset` 解析出本包位置（与内置 `standard` 预设同一写法），所以换机器、换安装方式都不需要改路径——但 profile 里的依赖键必须与包名一致。
+
+其中 `open-code-review` 与 `open-code-review-delegate` 来自上游 [alibaba/open-code-review](https://github.com/alibaba/open-code-review)，按 Apache-2.0 原样收录；本包其余内容为 MIT。这两个技能要求本机装了 `ocr` CLI（`npm install -g @alibaba-group/open-code-review` 或装 GitHub release 二进制），`open-code-review` 还需要配置独立的模型 provider，`open-code-review-delegate` 不需要。
 
 ## 安装
 
@@ -87,7 +91,7 @@ npm install dsh-dev-preset --prefix <profile 目录>
     }
   },
   "dependencies": {
-    "dsh-dev-preset": "^1.1.0"
+    "dsh-dev-preset": "^1.2.0"
   }
 }
 ```
