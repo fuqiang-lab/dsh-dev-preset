@@ -70,12 +70,15 @@ DeepSeek Harness (DSH) 的 Agent 预设 bundle：**「编程开发模式」**（
 | `open-code-review-delegate` | 同样的 OCR 取文件与规则能力，但交给宿主 agent 的模型审查，不需要单独的 OCR provider |
 | `archify` | 把架构、流程、时序、数据流、状态、ERD、类图等画成可交互的独立 HTML（明暗主题、动效、导出图片/SVG/WebM），也能做仓库耦合与重构范围分析 |
 | `archify-pr` | 用架构/流程/时序图讲清分支改动、`git diff`、GitHub PR 与 GitLab MR，可把 Camo 安全的双主题图附到 PR 上 |
+| `beautify-github-readme` | 把 GitHub README 改造成完整且贴合项目主题的视觉故事，或只制作 SVG 主视觉、分区标题、徽章、示意图与可选的 GIF 动效素材 |
 
 技能目录按 `<name>/SKILL.md` 组织，`references/` 里的资料由 `skill` 工具按需加载。技能根目录由预设里的 `!!js` 表达式从 profile 的 `node_modules` 里按包名 `dsh-dev-preset` 解析出本包位置（与内置 `standard` 预设同一写法），所以换机器、换安装方式都不需要改路径——但 profile 里的依赖键必须与包名一致。
 
 其中 `open-code-review` 与 `open-code-review-delegate` 来自上游 [alibaba/open-code-review](https://github.com/alibaba/open-code-review)，按 Apache-2.0 原样收录；本包其余内容为 MIT。这两个技能要求本机装了 `ocr` CLI（`npm install -g @alibaba-group/open-code-review` 或装 GitHub release 二进制），`open-code-review` 还需要配置独立的模型 provider，`open-code-review-delegate` 不需要。
 
 `archify` 与 `archify-pr` 来自 [tt-a1i/archify](https://github.com/tt-a1i/archify) v3.3.5，按 Apache-2.0 原样收录（各自目录内的 `LICENSE`、`NOTICE`、`THIRD_PARTY_NOTICES.md` 保留上游原文）。两个技能整目录自带实现，运行时只需要 Node.js ≥ 18，不执行 `npm install`；`archify-pr` 的包装 CLI 会自动在同级目录找到 `archify/bin/archify.mjs`，因此两个技能必须一起安装、目录名不能改。上游仓库里 `.agents/skills/` 下的 4 个技能是它自己的维护者工具（frontmatter 标了 `internal: true`，且引用了上游仓库相对路径），未收录。
+
+`beautify-github-readme` 来自 [oil-oil/beautify-github-readme](https://github.com/oil-oil/beautify-github-readme) 的 `ef7d9daf` 提交，上游以 MIT 许可发布，技能目录保留原文件与上游 `LICENSE`。改写 README 的审计脚本只用 Python 3 标准库；可选的 GIF 动效脚本另需 Pillow、`ffmpeg` 与 `rsvg-convert`（macOS 可用 `sips`），混合 SVG 构图所需的图像生成能力取决于当前会话可用的技能。
 
 `finalize` 的 browser-check 需要本机 Chrome 或 Chromium；缺浏览器时 `--browser-check` 会降级为诊断而非出图失败。
 
