@@ -100,7 +100,7 @@ npm install dsh-dev-preset --prefix <profile 目录>
     }
   },
   "dependencies": {
-    "dsh-dev-preset": "^1.2.0"
+    "dsh-dev-preset": "^1.3.0"
   }
 }
 ```
